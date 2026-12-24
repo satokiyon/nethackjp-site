@@ -358,6 +358,18 @@ code {
   font-weight: 600;
 }
 
+.link-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  color: var(--text-main);
+}
+
+.link-group .sep {
+  color: var(--text-muted);
+}
+
 .link-desc {
   display: block;
   font-size: 0.86rem;
