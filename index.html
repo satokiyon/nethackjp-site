@@ -3,49 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NetHackJP | 紹介ページ</title>
+  <title>NetHackJP | NetHack 5.0 非公式日本語版</title>
+  <meta name="description" content="ローグライクの金字塔 NetHack 5.0 を自然な日本語表示と日英両対応入力で遊べる非公式日本語化プロジェクト。Windows・Linux版、およびAndroidアプリ DartHack に対応。">
+  <meta name="theme-color" content="#0f1217">
+
+  <!-- OGP / SNSシェア設定 -->
+  <meta property="og:title" content="NetHackJP | NetHack 5.0 非公式日本語版">
+  <meta property="og:description" content="NetHack 5.0 を日本語表示＆日英両対応入力で快適に。Windows / Linux 版、Android アプリ DartHack、ガイドブック・スポイラー日本語版への入口。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://satokiyon.github.io/NetHackJP-site/">
+  <meta property="og:image" content="https://satokiyon.github.io/NetHackJP-site/images/ss-win-gui.png">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NetHackJP | NetHack 5.0 非公式日本語版">
+  <meta name="twitter:description" content="NetHack 5.0 を自然な日本語表示＆日英両対応入力で快適にプレイ。Windows / Linux / Android (DartHack) 対応。">
+  <meta name="twitter:image" content="https://satokiyon.github.io/NetHackJP-site/images/ss-win-gui.png">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- 上部ナビゲーション -->
+  <nav class="site-nav" aria-label="メインナビゲーション">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-glyph" aria-hidden="true">@</span>
+        <span>NetHackJP</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#screenshots">画面</a></li>
+        <li><a href="#features">特徴</a></li>
+        <li><a href="#download">PC版</a></li>
+        <li><a href="#resources">資料</a></li>
+        <li><a href="#darthack">Android</a></li>
+        <li><a href="https://github.com/satokiyon/NetHackJP" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- コンパクトな左寄せヘッダー -->
   <header class="hero">
-    <h1>NetHackJP</h1>
-    <p class="subtitle">NetHack 5.0 日本語版(非公式)</p>
-    <a href="https://github.com/satokiyon/NetHackJP" class="btn">GitHub を見る</a>
+    <div class="container">
+      <h1>NetHackJP <span class="hero-sub">NetHack 5.0 非公式日本語化プロジェクト</span></h1>
+      <p class="hero-lead">
+        ローグライクの金字塔 <strong>NetHack 5.0</strong> を、日本語表示と日英両対応入力で快適にプレイできるようにする非公式プロジェクトです。
+      </p>
+      <div class="action-row">
+        <a href="https://github.com/satokiyon/NetHackJP/releases" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          PC版をダウンロード（Releases）
+        </a>
+        <a href="#darthack" class="btn">Android版（DartHack）</a>
+        <a href="https://github.com/satokiyon/NetHackJP" class="btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+      <p class="hero-meta">対応環境：Windows（GUI / curses / tty）・Linux（Qt / X11 / tty）・Android（DartHack）</p>
+    </div>
   </header>
 
-  <section class="section">
-    <h2>このプロジェクトについて</h2>
-    <p>
-      NetHack 5.0 日本語化非公式プロジェクト。対象はWindows版とLinux版のみ。
-      ( Unofficial Japanese Localization Project for NetHack 5.0. Windows/Linux version only. )
-    </p>
-    <p>Android版は後述。</p>
-  </section>
+  <main class="container">
+    <!-- スクリーンショットギャラリー（控えめな枠） -->
+    <section id="screenshots" class="section">
+      <h2>スクリーンショット</h2>
+      <p class="section-note">タブで各環境の画面を切り替え、画像クリックで拡大表示できます。</p>
 
-  <section class="section">
-    <h2>主な特徴</h2>
-    <ul>
-      <li>ほぼ日本語で表示される</li>
-      <li>ほぼ日本語でも英語でも入力できる(命名、願い、虐殺、データベース検索など)</li>
-      <li>セーブデータがあるとロード画面が最初に出る</li>
-      <li>NetHack本家とはセーブデータ互換性が無い</li>
-    </ul>
-  </section>
+      <div class="gallery-frame">
+        <div class="gallery-tabs" role="tablist" aria-label="スクリーンショット切替">
+          <button type="button" class="gallery-tab is-active" role="tab" aria-selected="true" data-index="0">Windows GUI</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-index="1">Windows curses</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-index="2">Windows tty</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-index="3">Linux X11</button>
+          <button type="button" class="gallery-tab" role="tab" aria-selected="false" data-index="4">Linux Qt</button>
+        </div>
 
-  <section class="section">
-    <h2>ダウンロード</h2>
-    <p>最新バージョンは GitHub Releases から取得できます。</p>
-    <a href="https://github.com/satokiyon/NetHackJP/releases" class="btn">Releases</a>
-  </section>
+        <figure class="gallery-stage">
+          <button type="button" class="gallery-zoom-btn" id="galleryZoomBtn" aria-label="スクリーンショットを拡大表示">
+            <img
+              id="galleryImage"
+              src="images/ss-win-gui.png"
+              alt="Windows GUI版 Nevanda_5.0.0_32x32タイル使用のプレイ画面"
+              width="1209"
+              height="787"
+              decoding="async"
+            >
+          </button>
+          <figcaption id="galleryCaption" class="gallery-caption">
+            Windows GUI版（Nevanda_5.0.0_32x32 タイル使用）
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <section class="section">
-    <h2>Androidアプリ</h2>
-    <p>NetHackJP(日本語)とNetHack(英語)をプレイできるアプリ DartHack をGoogle Playに公開しています</p>
-    <a href="https://satokiyon.github.io/darthack-site/" class="btn">DartHack</a>
-  </section>
+    <!-- NetHackとは＆主な特徴 -->
+    <section id="features" class="section">
+      <h2>特徴</h2>
+      <p>
+        <strong>NetHack</strong> は1987年から続く伝統的なローグライク RPG です。入るたびに変化する迷宮、膨大なアイテムとモンスター、自由度の高い相互作用が魅力です。NetHackJP は最新世代の NetHack 5.0 を日本語環境で遊びやすくしています。
+      </p>
+      <ul class="text-list">
+        <li><strong>ほぼ全面を日本語表示</strong> — メッセージ、アイテム・モンスター名、メニュー、辞典まで日本語で表示されます。</li>
+        <li><strong>日本語・英語どちらでも入力可能</strong> — 命名・願い・虐殺・データベース検索などのプロンプトが日英両対応です（<a href="https://github.com/satokiyon/NetHackJP/blob/main/docs/input_guide_jp.md" target="_blank" rel="noopener noreferrer">入力ガイド ↗</a>）。</li>
+        <li><strong>セーブデータからすぐ再開</strong> — セーブデータがある場合、起動時にロード画面が最初に表示されます。</li>
+        <li><strong>本家との互換性について</strong> — NetHack 本家（英語版）とはセーブデータの互換性がありません。</li>
+      </ul>
+    </section>
 
-  <footer>
-    <p>© 2026 satokiyon</p>
+    <!-- PC版ダウンロード＆始め方 -->
+    <section id="download" class="section">
+      <h2>PC版（Windows / Linux）の始め方</h2>
+      <ol class="step-list">
+        <li><a href="https://github.com/satokiyon/NetHackJP/releases" target="_blank" rel="noopener noreferrer">GitHub Releases ↗</a> から最新の Windows 用または Linux 用 ZIP をダウンロードします。</li>
+        <li>ダウンロードした ZIP を任意のフォルダへすべて展開します（ZIP 内のまま起動しないでください）。</li>
+        <li>Windows は <code>NetHackW.exe</code>（GUI）または <code>NetHack.exe</code>（CUI）、Linux は <code>./nethackQt</code> / <code>./nethackX11</code> / <code>./nethack</code> を起動します。</li>
+      </ol>
+      <p class="sub-links">
+        詳しい起動手順・日本語フォントや IME 設定・ビルド方法は <a href="https://github.com/satokiyon/NetHackJP/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md ↗</a> を参照してください。
+      </p>
+    </section>
+
+    <!-- ガイド・資料・関連リンク -->
+    <section id="resources" class="section">
+      <h2>ガイドブック・スポイラー・資料</h2>
+      <ul class="link-list">
+        <li>
+          <a href="https://github.com/satokiyon/NetHackJP/blob/main/Guidebook/Guidebook_JP.md" target="_blank" rel="noopener noreferrer">NetHack ガイドブック（日本語版 / Guidebook_JP.md） ↗</a>
+          <span class="link-desc">基本操作・ゲームシステム・<code>.nethackrc</code> オプション解説</span>
+        </li>
+        <li>
+          <a href="https://satokiyon.github.io/nethack-companion-jp/spoilers/index.jp.html" target="_blank" rel="noopener noreferrer">NetHack スポイラー: 脅威の迷宮への旅人の手引き（5.0対応版） ↗</a>
+          <span class="link-desc">アイテム・モンスター・願い・ダンジョン構造などの詳細な攻略情報</span>
+        </li>
+        <li>
+          <a href="https://github.com/satokiyon/NetHackJP/blob/main/docs/input_guide_jp.md" target="_blank" rel="noopener noreferrer">日英両対応入力ガイド（input_guide_jp.md） ↗</a>
+          <span class="link-desc">願い・虐殺・書き込みなど、各プロンプトでの日本語／英語入力例と仕様</span>
+        </li>
+        <li>
+          <a href="https://github.com/satokiyon/NetHackJP/blob/main/README.md" target="_blank" rel="noopener noreferrer">README.md（導入・設定・ビルド詳細） ↗</a>
+          <span class="link-desc">Windows / Linux 別の詳細手順、IME・フォント設定、開発者向けビルド方法</span>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/playlist?list=PLKBNYid2v3B8" target="_blank" rel="noopener noreferrer">YouTube 再生リスト ↗</a>
+          <span class="link-desc">NetHack のプレイ動画一覧</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Android版：DartHack（ページ最下部・控えめな文字ベース構成） -->
+    <section id="darthack" class="section">
+      <h2>Android アプリ（DartHack）</h2>
+      <p>
+        <strong>DartHack</strong> は、<strong>NetHackJP（日本語）</strong>と <strong>NetHack オリジナル（英語）</strong>の両方をスマートフォンで遊べる Android アプリ（Flutter / Dart 製）です。モバイル向けの操作 UI を備え、ゲーム内からスポイラー日本語版も閲覧できます。
+      </p>
+      <p class="inline-links">
+        <a href="https://play.google.com/store/apps/details?id=jp.satokiyo.darthack" target="_blank" rel="noopener noreferrer">Google Play ストア ↗</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="https://satokiyon.github.io/darthack-site/" target="_blank" rel="noopener noreferrer">DartHack 紹介ページ ↗</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="https://github.com/satokiyon/DartHack" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>NetHackJP は <a href="https://www.nethack.org/" target="_blank" rel="noopener noreferrer">NetHack</a> 5.0 の非公式日本語化プロジェクトです。</span>
+      <span>© 2026 satokiyon</span>
+    </div>
   </footer>
+
+  <!-- 画像拡大用ライトボックス -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="スクリーンショット拡大表示" hidden>
+    <div class="lightbox-backdrop" data-close="true"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="閉じる">×</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="前の画像">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImage" src="" alt="">
+        <figcaption id="lightboxCaption"></figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="次の画像">›</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

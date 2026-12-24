@@ -1,39 +1,515 @@
+/* ==========================================================================
+   NetHackJP ランディングページ スタイルシート
+   シンプル・省余白・テキストベースのダークテーマ
+   ========================================================================== */
+
+:root {
+  --bg-base: #0f1217;
+  --bg-surface: #151a22;
+  --bg-hover: #1c232e;
+
+  --text-main: #e6eaf0;
+  --text-sub: #a3adbc;
+  --text-muted: #7a8596;
+
+  --accent: #4ec98b;
+  --accent-hover: #6bd8a0;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --font-sans: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+  --max-width: 800px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
 body {
-  font-family: sans-serif;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-main);
+  background: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: #a6e3c2;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* --------------------------------------------------------------------------
+   上部ナビゲーション
+   -------------------------------------------------------------------------- */
+.site-nav {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.brand-glyph {
+  font-family: var(--font-mono);
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  list-style: none;
   margin: 0;
   padding: 0;
-  color: #333;
+  font-size: 0.88rem;
 }
 
+.nav-links a {
+  color: var(--text-sub);
+}
+
+.nav-links a:hover {
+  color: var(--text-main);
+}
+
+/* --------------------------------------------------------------------------
+   コンパクトな左寄せヘッダー
+   -------------------------------------------------------------------------- */
 .hero {
-  background: #222;
-  color: #fff;
-  text-align: center;
-  padding: 80px 20px;
+  padding: 28px 0 22px;
+  border-bottom: 1px solid var(--border);
 }
 
-.subtitle {
-  margin-top: -10px;
-  opacity: 0.8;
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.75rem;
+  line-height: 1.3;
 }
 
-.section {
-  padding: 40px 20px;
-  max-width: 800px;
-  margin: auto;
-}
-
-ul {
-  text-align: left;
+.hero-sub {
   display: inline-block;
+  margin-left: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.hero-lead {
+  margin: 0 0 14px;
+  color: var(--text-sub);
+}
+
+.hero-lead strong {
+  color: var(--text-main);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .btn {
   display: inline-block;
-  padding: 12px 24px;
-  background: #0070f3;
-  color: #fff;
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
   text-decoration: none;
+}
+
+.btn:hover {
+  color: var(--text-main);
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+.btn-primary {
+  color: #081810;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  color: #081810;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.hero-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   セクション共通
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 24px 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+}
+
+.section h2 {
+  margin: 0 0 10px;
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+
+.section p {
+  margin: 0 0 10px;
+  color: var(--text-sub);
+}
+
+.section p:last-child {
+  margin-bottom: 0;
+}
+
+.section p strong {
+  color: var(--text-main);
+}
+
+.section-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   スクリーンショット枠（ページ内で唯一の控えめな囲み）
+   -------------------------------------------------------------------------- */
+.gallery-frame {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  margin-top: 20px;
+  overflow: hidden;
+}
+
+.gallery-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.gallery-tab {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-sub);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gallery-tab:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.gallery-tab.is-active {
+  color: var(--accent);
+  background: rgba(78, 201, 139, 0.14);
+  border-color: rgba(78, 201, 139, 0.4);
+}
+
+.gallery-stage {
+  margin: 0;
+  padding: 10px;
+}
+
+.gallery-zoom-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: #080a0d;
+  cursor: zoom-in;
+}
+
+.gallery-zoom-btn img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.gallery-caption {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   テキストリスト（特徴・PC版手順・資料・DartHack）
+   -------------------------------------------------------------------------- */
+.text-list,
+.step-list,
+.link-list {
+  margin: 0;
+  padding-left: 1.3em;
+  color: var(--text-sub);
+}
+
+.text-list li + li,
+.step-list li + li {
+  margin-top: 6px;
+}
+
+.text-list strong {
+  color: var(--text-main);
+}
+
+.sub-links {
+  margin-top: 10px !important;
+  font-size: 0.9rem;
+}
+
+.link-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.link-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.link-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.link-list a {
+  font-weight: 600;
+}
+
+.link-desc {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.inline-links .sep {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   フッター
+   -------------------------------------------------------------------------- */
+.site-footer {
+  margin-top: 8px;
+  padding: 18px 0 28px;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   ライトボックス（拡大表示モーダル）
+   -------------------------------------------------------------------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 10, 0.88);
+}
+
+.lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1240px;
+}
+
+.lightbox-figure {
+  margin: 0;
+  text-align: center;
+  max-width: calc(100% - 96px);
+}
+
+.lightbox-figure img {
+  max-height: 82vh;
+  margin: 0 auto;
+  border: 1px solid var(--border-strong);
+  background: #080a0d;
+}
+
+.lightbox-figure figcaption {
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--text-sub);
+}
+
+.lightbox-close,
+.lightbox-nav {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  border-color: var(--accent);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  font-size: 1.4rem;
+}
+
+.lightbox-nav {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   モバイル調整
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  .nav-inner {
+    flex-wrap: wrap;
+    padding: 8px 0;
+  }
+
+  .nav-links {
+    gap: 12px;
+    font-size: 0.84rem;
+  }
+
+  .hero-sub {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+  }
+
+  .lightbox-figure {
+    max-width: 100%;
+  }
+
+  .lightbox-nav {
+    position: fixed;
+    bottom: 16px;
+  }
+
+  .lightbox-prev {
+    left: 20px;
+  }
+
+  .lightbox-next {
+    right: 20px;
+  }
 }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NetHackJP">
+  <rect width="64" height="64" rx="14" fill="#11141a"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#4ec98b" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace" font-size="40" font-weight="700" fill="#4ec98b">@</text>
+</svg>
